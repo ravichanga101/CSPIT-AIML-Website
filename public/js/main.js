@@ -52,6 +52,8 @@ jQuery(document).ready(function( $ ) {
   }
 
   // Mobile Navigation
+  var MOBILE_BREAKPOINT = 768;
+
   if ($('#nav-menu-container').length) {
     var $mobile_nav = $('#nav-menu-container').clone().prop({
       id: 'mobile-nav'
@@ -64,6 +66,25 @@ jQuery(document).ready(function( $ ) {
     $('body').prepend('<button type="button" id="mobile-nav-toggle"><i class="fa fa-bars"></i></button>');
     $('body').append('<div id="mobile-body-overly"></div>');
     $('#mobile-nav').find('.menu-has-children').prepend('<i class="fa fa-chevron-down"></i>');
+
+    // Show/hide toggle based on screen width
+    function updateMobileNavVisibility() {
+      if ($(window).width() > MOBILE_BREAKPOINT) {
+        $('#mobile-nav-toggle').hide();
+        // Close mobile nav if open when switching to desktop
+        if ($('body').hasClass('mobile-nav-active')) {
+          $('body').removeClass('mobile-nav-active');
+          $('#mobile-nav-toggle i').removeClass('fa-times').addClass('fa-bars');
+          $('#mobile-body-overly').hide();
+        }
+      } else {
+        $('#mobile-nav-toggle').show();
+      }
+    }
+
+    // Run on load and on resize
+    updateMobileNavVisibility();
+    $(window).on('resize', updateMobileNavVisibility);
 
     $(document).on('click', '.menu-has-children i', function(e) {
       $(this).next().toggleClass('menu-item-active');
@@ -140,6 +161,14 @@ jQuery(document).ready(function( $ ) {
     gallery: {
       enabled: true,
       tCounter: '%curr% / %total%'
+    },
+    callbacks: {
+      open: function() {
+        document.body.classList.add('gallery-modal-open');
+      },
+      close: function() {
+        document.body.classList.remove('gallery-modal-open');
+      }
     },
     zoom: {
       enabled: true,

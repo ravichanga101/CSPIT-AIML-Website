@@ -219,7 +219,7 @@ a:hover {
 .nav-logo-sub {
   display: block;
   font-family: var(--font-h);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1px;
   line-height: 1.1;
@@ -230,7 +230,7 @@ a:hover {
 .nav-logo-main {
   display: block;
   font-family: var(--font-h);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -262,6 +262,13 @@ a:hover {
   display: flex !important;
   align-items: center !important;
   margin: 0 !important;
+}
+
+@media (max-width: 1200px) {
+  #header.header-floating-pill #nav-menu-container,
+  .header-floating-pill #nav-menu-container {
+    display: none !important;
+  }
 }
 
 #header.header-floating-pill #nav-menu-container .nav-menu,
@@ -2571,8 +2578,14 @@ section:has(img[src*="/clubs/"]) .ref-card p {
 /* ── 1. REMOVE ALL WHITE FADE / GRADIENT OVERLAYS FROM ACHIEVEMENT IMAGES ── */
 #student-achievements .ref-card > div:first-child > div:last-child,
 #student-achievements .ref-card > div:first-child > div[style*="linear-gradient"],
+section:has(img[src*="/students/"]) .ref-card > div:first-child > div:last-child,
+section:has(img[src*="/students/"]) .ref-card > div:first-child > div[style*="linear-gradient"],
+.all-student-achievements-section .ref-card > div:first-child > div:last-child,
+.all-student-achievements-section .ref-card > div:first-child > div[style*="linear-gradient"],
 section:has(img[src*="/faculty/"]) .ref-card > div:first-child > div:last-child,
-section:has(img[src*="/faculty/"]) .ref-card > div:first-child > div[style*="linear-gradient"] {
+section:has(img[src*="/faculty/"]) .ref-card > div:first-child > div[style*="linear-gradient"],
+.all-faculty-achievements-section .ref-card > div:first-child > div:last-child,
+.all-faculty-achievements-section .ref-card > div:first-child > div[style*="linear-gradient"] {
   display: none !important;
   background: none !important;
   opacity: 0 !important;
@@ -2583,7 +2596,10 @@ section:has(img[src*="/faculty/"]) .ref-card > div:first-child > div[style*="lin
 }
 
 #student-achievements .ref-card img,
-section:has(img[src*="/faculty/"]) .ref-card img {
+section:has(img[src*="/students/"]) .ref-card img,
+.all-student-achievements-section .ref-card img,
+section:has(img[src*="/faculty/"]) .ref-card img,
+.all-faculty-achievements-section .ref-card img {
   filter: none !important;
   opacity: 1 !important;
   mask: none !important;
@@ -2592,21 +2608,25 @@ section:has(img[src*="/faculty/"]) .ref-card img {
 }
 
 /* ── 2. STUDENT ACHIEVEMENTS SECTION ── */
-#student-achievements {
-  background: #FFFFFF !important;
+#student-achievements,
+section:has(img[src*="/students/"]),
+.all-student-achievements-section {
+  background: #F7F9FC !important;
   border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
   border-bottom: 1px solid rgba(226, 232, 240, 0.8) !important;
   padding: 96px 0 !important;
 }
 
-#student-achievements > .container > p {
+#student-achievements > .container > p,
+.all-student-achievements-section > .container > p {
   color: #475569 !important;
   font-size: 15.5px !important;
   margin: 0 auto 52px !important;
   max-width: 600px !important;
 }
 
-#student-achievements .ref-card {
+#student-achievements .ref-card,
+.all-student-achievements-section .ref-card {
   background: #FFFFFF !important;
   border: 1px solid rgba(219, 234, 254, 0.9) !important;
   border-radius: 18px !important;
@@ -3474,66 +3494,270 @@ section:nth-of-type(even) {
     height: 64px !important;
   }
 
-  /* Floating pill keeps its elegant capsule and gap on mobile */
+  /* ── Mobile Floating Capsule Navbar ── */
   #header.header-floating-pill,
   #header.header-floating-pill.header-scrolled {
-    width: calc(100% - 20px) !important;
-    top: 10px !important;
-    height: 56px !important;
-    padding: 0 14px !important;
-    border-radius: 9999px !important;
+    width: calc(100% - 24px) !important;
+    max-width: 540px !important;
+    top: 12px !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 8px 14px !important;
+    border-radius: 28px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
   }
 
   #header.header-floating-pill #logo {
-    height: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  #header.header-floating-pill #logo a {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    max-width: calc(100vw - 110px) !important;
   }
 
   #header.header-floating-pill .nav-dept-logo {
-    width: 32px !important;
-    height: 32px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    border-radius: 50% !important;
+    margin-top: 2px !important;
   }
 
   #header.header-floating-pill .nav-logo-sub {
-    font-size: 9.5px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px !important;
   }
 
   #header.header-floating-pill .nav-logo-main {
-    font-size: 11px !important;
-    max-width: 210px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    max-width: calc(100vw - 165px) !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    word-break: break-word !important;
   }
 }
 
-/* Mobile Nav Toggle styling */
+/* ── Mobile Nav Toggle (Ultra-Modern Frosted Glass Button) ── */
+
 #mobile-nav-toggle {
-  top: 12px !important;
-  right: 16px !important;
-  z-index: 10001 !important;
+  position: fixed !important;
+  top: 18px !important;
+  right: calc(12px + (100vw - min(100vw, 540px)) / 2 + 10px) !important;
+  z-index: 10002 !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  border: 1px solid rgba(226, 232, 240, 0.9) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Only show hamburger on mobile screens */
+@media (max-width: 768px) {
+  #mobile-nav-toggle {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 564px) {
+  #mobile-nav-toggle {
+    right: 22px !important;
+  }
+}
+
+body:has(#header.header-theme-light) #mobile-nav-toggle {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(226, 232, 240, 0.95) !important;
 }
 
 body:has(#header.header-theme-light) #mobile-nav-toggle i {
-  color: #1E293B !important;
+  color: #1E3A5F !important;
+  font-size: 17px !important;
+}
+
+body:has(#header.header-theme-dark) #mobile-nav-toggle,
+body:has(#header:not(.header-theme-light)) #mobile-nav-toggle {
+  background: rgba(15, 23, 42, 0.75) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4) !important;
 }
 
 body:has(#header.header-theme-dark) #mobile-nav-toggle i,
 body:has(#header:not(.header-theme-light)) #mobile-nav-toggle i {
+  color: #38BDF8 !important;
+  font-size: 17px !important;
+}
+
+body.mobile-nav-active #mobile-nav-toggle {
+  background: #2563EB !important;
+  border-color: #2563EB !important;
+  transform: rotate(90deg) !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) !important;
+}
+
+body.mobile-nav-active #mobile-nav-toggle i {
   color: #FFFFFF !important;
 }
 
+/* ── Mobile Navigation Drawer (Sleek App-Like Slideout) ── */
+#mobile-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: -340px !important;
+  bottom: 0 !important;
+  width: min(320px, 86vw) !important;
+  z-index: 10001 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 0 50px rgba(15, 23, 42, 0.2) !important;
+  border-right: 1px solid rgba(226, 232, 240, 0.95) !important;
+  border-radius: 0 24px 24px 0 !important;
+  padding: 30px 16px 40px 16px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+body.mobile-nav-active #mobile-nav {
+  left: 0 !important;
+}
+
+#mobile-body-overly {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  background: rgba(3, 7, 18, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  display: none;
+}
+
+#mobile-nav ul {
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+#mobile-nav ul li {
+  position: relative !important;
+  margin-bottom: 4px !important;
+}
+
+#mobile-nav ul li a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 13px 18px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #1E3A5F !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  border-left: none !important;
+}
+
+#mobile-nav ul li a:hover,
+#mobile-nav ul li.menu-active > a,
+#mobile-nav ul .menu-item-active {
+  background: rgba(37, 99, 235, 0.08) !important;
+  color: #2563EB !important;
+  font-weight: 700 !important;
+}
+
+#mobile-nav ul li ul {
+  padding: 4px 0 6px 14px !important;
+  border-left: 2px solid rgba(226, 232, 240, 0.8) !important;
+  margin: 4px 0 8px 18px !important;
+}
+
+#mobile-nav ul li li a {
+  padding: 10px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #64748B !important;
+}
+
+#mobile-nav ul li li a:hover {
+  color: #2563EB !important;
+  background: rgba(37, 99, 235, 0.05) !important;
+}
+
+#mobile-nav ul .menu-has-children i {
+  position: absolute !important;
+  right: 14px !important;
+  top: 14px !important;
+  font-size: 11px !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  transition: transform 0.2s ease, color 0.2s ease !important;
+}
+
+#mobile-nav ul .menu-has-children i.fa-chevron-up {
+  color: #2563EB !important;
+}
+
+/* Mobile Drawer Admission Button */
+#mobile-nav .nav-admission {
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
+}
+
+#mobile-nav .nav-admission-btn {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  padding: 13px 20px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28) !important;
+  text-decoration: none !important;
+}
+
+#mobile-nav .nav-admission-btn i {
+  color: #FFFFFF !important;
+  font-size: 13px !important;
+}
+
+@media (max-width: 768px) {
   body>#header-sticky-wrapper+section,
   body>.sticky-wrapper+section,
   body>header+section {
-    padding-top: 90px !important;
+    padding-top: 85px !important;
   }
 
   body>#header-sticky-wrapper+#intro,
   body>.sticky-wrapper+#intro,
   body>header+#intro {
-    padding-top: 64px !important;
+    padding-top: 60px !important;
   }
 }
 
@@ -3747,12 +3971,12 @@ section.scroll-animate.scroll-visible,
    Lightbox / Photo Viewer Polish (Magnific Popup Enhancements)
    ============================================================ */
 
-/* ── Backdrop — blurs the underlying website (z-index: 999999) ── */
+/* ── Backdrop — soft translucent frost, lets blurred website background shine through (z-index: 999999) ── */
 .mfp-bg {
   z-index: 999999 !important;
-  background: rgba(10, 16, 32, 0.62) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  background: rgba(15, 23, 42, 0.28) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   opacity: 1 !important;
 }
 
@@ -3761,8 +3985,15 @@ section.scroll-animate.scroll-visible,
   z-index: 1000000 !important;
   padding: 0 !important;
   overflow-x: hidden !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  background: transparent !important;
+}
+
+/* ── Blur entire website behind when gallery popup is open ── */
+body.gallery-modal-open > *:not(.mfp-bg):not(.mfp-wrap) {
+  filter: blur(8px) saturate(0.9) !important;
+  -webkit-filter: blur(8px) saturate(0.9) !important;
+  transition: filter 0.3s cubic-bezier(0.16, 1, 0.3, 1), -webkit-filter 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none !important;
 }
 
 .mfp-container {

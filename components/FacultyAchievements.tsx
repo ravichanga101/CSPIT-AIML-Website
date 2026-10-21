@@ -133,9 +133,8 @@ const facultyAchievements = [
 export default function FacultyAchievements() {
     const [selectedFaculty, setSelectedFaculty] = useState<typeof facultyAchievements[0] | null>(null);
     const [mounted, setMounted] = useState(false);
-    const [showAll, setShowAll] = useState(false);
 
-    const visibleFaculty = showAll ? facultyAchievements : facultyAchievements.slice(0, 6);
+    const visibleFaculty = facultyAchievements.slice(0, 6);
 
     useEffect(() => {
         setMounted(true);
@@ -261,18 +260,16 @@ export default function FacultyAchievements() {
                     ))}
                 </div>
 
-                {/* Show More / Show Less Button */}
+                {/* Show More Button — links to full page */}
                 {facultyAchievements.length > 6 && (
                     <div style={{ textAlign: 'center', marginTop: '12px' }}>
-                        <button
-                            type="button"
+                        <a
+                            href="/faculty-achievements"
                             className="faculty-toggle-btn"
-                            onClick={() => setShowAll(!showAll)}
-                            aria-expanded={showAll}
                         >
-                            <span>{showAll ? 'Show Less' : 'Show More'}</span>
-                            <i className={`fa ${showAll ? 'fa-chevron-up' : 'fa-chevron-down'}`} />
-                        </button>
+                            <span>Show More</span>
+                            <i className="fa fa-chevron-right" />
+                        </a>
                     </div>
                 )}
             </div>
@@ -294,6 +291,7 @@ export default function FacultyAchievements() {
                     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
                     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
                     outline: none;
+                    text-decoration: none;
                 }
                 .faculty-toggle-btn:hover {
                     background: #2563eb;

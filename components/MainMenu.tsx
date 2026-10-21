@@ -18,16 +18,45 @@ export default function MainMenu() {
         return 'home';
     });
 
-    // Check hash on mount or pathname change
+    // Check hash on mount or pathname change and scroll to section
     useEffect(() => {
-        if (typeof window !== 'undefined') {
+        if (typeof window === 'undefined') return;
+
+        const handleHashNavigation = () => {
             const hash = window.location.hash;
+            if (!hash) return;
+
             if (hash === '#about_us' || hash === '#vision' || hash === '#mission' || hash === '#peos' || hash === '#pos' || hash === '#psos') {
                 setActiveNav('about');
-            } else if (hash === '#student-achievements' || hash === '#student-clubs') {
+            } else if (hash === '#student-achievements' || hash === '#student-clubs' || hash === '#faculty-achievements') {
                 setActiveNav('services');
             }
-        }
+
+            const targetId = hash.replace('#', '');
+            const scrollToTarget = () => {
+                const el = document.getElementById(targetId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                    return true;
+                }
+                return false;
+            };
+
+            // Attempt scrolling immediately, then retry periodically while components mount
+            if (!scrollToTarget()) {
+                let attempts = 0;
+                const timer = setInterval(() => {
+                    attempts++;
+                    if (scrollToTarget() || attempts >= 20) {
+                        clearInterval(timer);
+                    }
+                }, 100);
+            }
+        };
+
+        handleHashNavigation();
+        window.addEventListener('hashchange', handleHashNavigation);
+        return () => window.removeEventListener('hashchange', handleHashNavigation);
     }, [pathname]);
 
     // Track scroll to detect when the home slider has passed AND update activeNav via scroll-spy

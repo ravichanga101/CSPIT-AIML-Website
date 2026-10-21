@@ -68,13 +68,16 @@ export default function Testimonials() {
         if (selectedStudent) {
             window.addEventListener('keydown', handleKeyDown);
             document.body.style.overflow = 'hidden';
+            document.body.classList.add('testimonial-modal-open');
         } else {
             document.body.style.overflow = '';
+            document.body.classList.remove('testimonial-modal-open');
         }
 
         return () => {
             window.removeEventListener('keydown', handleKeyDown);
             document.body.style.overflow = '';
+            document.body.classList.remove('testimonial-modal-open');
         };
     }, [selectedStudent]);
 
@@ -603,14 +606,15 @@ export default function Testimonials() {
                 .test-modal-backdrop {
                     position: fixed;
                     inset: 0;
-                    background: rgba(15, 23, 42, 0.68);
-                    backdrop-filter: blur(8px);
-                    -webkit-backdrop-filter: blur(8px);
+                    background: rgba(15, 23, 42, 0.65);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     z-index: 999999;
-                    padding: 20px;
+                    padding: 20px 16px;
+                    box-sizing: border-box;
                     animation: testFadeIn 0.25s ease-out;
                 }
 
@@ -618,9 +622,13 @@ export default function Testimonials() {
                     background: #FFFFFF;
                     width: 100%;
                     max-width: 620px;
+                    max-height: calc(100vh - 40px);
+                    max-height: calc(100dvh - 40px);
+                    display: flex;
+                    flex-direction: column;
                     border-radius: 28px;
                     overflow: hidden;
-                    box-shadow: 0 25px 65px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.8);
+                    box-shadow: 0 25px 65px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.8);
                     position: relative;
                     animation: testScaleUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
                 }
@@ -628,10 +636,10 @@ export default function Testimonials() {
                 /* Dark Circular Close Button from Ref Pic 2 */
                 .test-modal-close-btn {
                     position: absolute;
-                    top: 18px;
-                    right: 18px;
-                    width: 34px;
-                    height: 34px;
+                    top: 16px;
+                    right: 16px;
+                    width: 36px;
+                    height: 36px;
                     border-radius: 50%;
                     background: #0F172A;
                     color: #FFFFFF;
@@ -640,9 +648,10 @@ export default function Testimonials() {
                     align-items: center;
                     justify-content: center;
                     cursor: pointer;
-                    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-                    z-index: 20;
+                    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+                    z-index: 30;
                     transition: all 0.2s ease;
+                    padding: 0;
                 }
 
                 .test-modal-close-btn:hover {
@@ -653,10 +662,11 @@ export default function Testimonials() {
                 /* Top Header Accent Banner */
                 .test-modal-top-accent {
                     background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
-                    padding: 38px 32px 30px;
+                    padding: 32px 30px 24px;
                     text-align: center;
                     color: #FFFFFF;
                     position: relative;
+                    flex-shrink: 0;
                 }
 
                 .test-modal-badge {
@@ -671,7 +681,8 @@ export default function Testimonials() {
                     font-weight: 800;
                     letter-spacing: 0.9px;
                     color: #93C5FD;
-                    margin-bottom: 18px;
+                    margin-bottom: 16px;
+                    max-width: calc(100% - 64px);
                 }
 
                 .test-modal-badge-quote {
@@ -679,23 +690,23 @@ export default function Testimonials() {
                 }
 
                 .test-modal-avatar-orb {
-                    width: 64px;
-                    height: 64px;
+                    width: 60px;
+                    height: 60px;
                     border-radius: 50%;
                     background: #FFFFFF;
                     border: 3px solid rgba(255, 255, 255, 0.4);
-                    margin: 0 auto 14px;
+                    margin: 0 auto 12px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     color: #2563EB;
-                    font-size: 26px;
+                    font-size: 24px;
                     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
                 }
 
                 .test-modal-heading {
                     font-family: var(--font-h, 'Montserrat', sans-serif);
-                    font-size: 23px;
+                    font-size: 22px;
                     font-weight: 800;
                     color: #FFFFFF;
                     margin: 0 0 6px;
@@ -720,8 +731,33 @@ export default function Testimonials() {
 
                 /* Body with Full Message */
                 .test-modal-body {
-                    padding: 34px 36px 30px;
+                    padding: 30px 34px 28px;
                     background: #FFFFFF;
+                    flex: 1 1 auto;
+                    min-height: 0;
+                    overflow-y: auto;
+                    -webkit-overflow-scrolling: touch;
+                    overscroll-behavior: contain;
+                    scrollbar-width: thin;
+                    scrollbar-color: #CBD5E1 #F8FAFC;
+                }
+
+                .test-modal-body::-webkit-scrollbar {
+                    width: 6px;
+                }
+
+                .test-modal-body::-webkit-scrollbar-track {
+                    background: #F8FAFC;
+                    border-radius: 9999px;
+                }
+
+                .test-modal-body::-webkit-scrollbar-thumb {
+                    background: #CBD5E1;
+                    border-radius: 9999px;
+                }
+
+                .test-modal-body::-webkit-scrollbar-thumb:hover {
+                    background: #94A3B8;
                 }
 
                 .test-modal-quote-wrapper {
@@ -763,7 +799,7 @@ export default function Testimonials() {
                 }
 
                 .test-modal-footer-note {
-                    margin-top: 28px;
+                    margin-top: 26px;
                     padding-top: 18px;
                     border-top: 1px solid #F1F5F9;
                     display: flex;
@@ -782,11 +818,15 @@ export default function Testimonials() {
                     padding: 6px 16px;
                     border-radius: 9999px;
                     border: 1px solid #E2E8F0;
+                    max-width: 100%;
+                    text-align: center;
+                    box-sizing: border-box;
                 }
 
                 .test-modal-dept-badge i {
                     color: #2563EB;
                     font-size: 13px;
+                    flex-shrink: 0;
                 }
 
                 @keyframes testFadeIn {
@@ -838,12 +878,73 @@ export default function Testimonials() {
                     .test-cards-grid > div:last-child {
                         display: none;
                     }
-                    .test-modal-body {
-                        padding: 24px 20px 20px;
+
+                    /* Mobile Modal Adjustments */
+                    .test-modal-backdrop {
+                        padding: 12px;
+                    }
+                    .test-modal-container {
+                        max-height: calc(100vh - 24px);
+                        max-height: calc(100dvh - 24px);
+                        border-radius: 22px;
+                    }
+                    .test-modal-close-btn {
+                        top: 12px;
+                        right: 12px;
+                        width: 34px;
+                        height: 34px;
                     }
                     .test-modal-top-accent {
-                        padding: 32px 20px 24px;
+                        padding: 22px 16px 16px;
                     }
+                    .test-modal-badge {
+                        margin-bottom: 10px;
+                        padding: 3px 12px;
+                        font-size: 9.5px;
+                    }
+                    .test-modal-avatar-orb {
+                        width: 48px;
+                        height: 48px;
+                        font-size: 20px;
+                        margin: 0 auto 10px;
+                    }
+                    .test-modal-heading {
+                        font-size: 18px;
+                        margin: 0 0 4px;
+                    }
+                    .test-modal-subheading {
+                        font-size: 11px;
+                        margin-bottom: 2px;
+                    }
+                    .test-modal-inst-tag {
+                        font-size: 10px;
+                    }
+                    .test-modal-body {
+                        padding: 20px 18px 18px;
+                    }
+                    .test-modal-full-text {
+                        font-size: 14px;
+                        line-height: 1.75;
+                    }
+                    .test-modal-footer-note {
+                        margin-top: 18px;
+                        padding-top: 14px;
+                    }
+                    .test-modal-dept-badge {
+                        font-size: 10.5px;
+                        padding: 5px 12px;
+                        line-height: 1.35;
+                    }
+                }
+            `}</style>
+
+            <style jsx global>{`
+                body.testimonial-modal-open > *:not(.test-modal-backdrop) {
+                    filter: blur(8px) saturate(0.85);
+                    -webkit-filter: blur(8px) saturate(0.85);
+                    transition: filter 0.3s cubic-bezier(0.16, 1, 0.3, 1), -webkit-filter 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+                    pointer-events: none;
+                    user-select: none;
                 }
             `}</style>
         </section>

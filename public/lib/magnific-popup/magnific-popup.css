@@ -7,9 +7,9 @@
   z-index: 1042;
   overflow: hidden;
   position: fixed;
-  background: rgba(10, 16, 32, 0.62) !important;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  background: rgba(15, 23, 42, 0.28) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   opacity: 1 !important; }
 
 .mfp-wrap {
@@ -21,8 +21,7 @@
   position: fixed;
   outline: none !important;
   -webkit-backface-visibility: hidden;
-  backdrop-filter: blur(16px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(140%) !important; }
+  background: transparent !important; }
 
 .mfp-container {
   text-align: center;

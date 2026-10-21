@@ -5,6 +5,33 @@ import { createPortal } from 'react-dom';
 import SectionBackground from '@/components/SectionBackground';
 
 const achievements = [
+    {
+        img: '/img/students/student24.jpg',
+        fallback: '/img/photos/1.jpg',
+        badge: 'Winner',
+        badgeColor: '#0c2e8a',
+        name: 'Tirth, Nil & Manan',
+        course: 'SAMATRIX ResumeForge 2026',
+        desc: 'Winner at SAMATRIX RESUMEFORGE 2026 – Resume Intelligence Hackathon, organized by Samatrix.io at CSPIT-AIML on 5th October 2026. Engineered an advanced AI-driven Resume Classification System to accurately categorize resumes into career domains.'
+    },
+    {
+        img: '/img/students/student23.jpg',
+        fallback: '/img/photos/2.jpg',
+        badge: '1st Runner-Up',
+        badgeColor: '#7c3aed',
+        name: 'Dhairya, Krish & Mayur',
+        course: 'SAMATRIX ResumeForge 2026',
+        desc: 'Secured 1st Runner-Up at SAMATRIX RESUMEFORGE 2026 – Resume Intelligence Hackathon, organized by Samatrix.io at CSPIT-AIML on 5th October 2026. Developed an intelligent Resume Classification System, focusing on using AI to make resume analysis and classification more efficient.'
+    },
+    {
+        img: '/img/students/student22.jpg',
+        fallback: '/img/photos/3.jpg',
+        badge: '2nd Runner-Up',
+        badgeColor: '#d97706',
+        name: 'Rudra, Jiya & Harshil',
+        course: 'SAMATRIX ResumeForge 2026',
+        desc: 'Secured Second Runner-Up at SAMATRIX ResumeForge 2026 Hackathon organized by Samatrix.io at CSPIT-AIML. Experimented with and evaluated multiple AI models to develop ResumeForge AI for classifying resumes into relevant career categories.'
+    },
     { img: '/img/students/student20.jpg', fallback: '/img/photos/1.jpg', badge: 'MathFlow AI', badgeColor: '#6366f1', name: 'AIML Students', course: 'B.Tech AI-ML', desc: 'Strong fundamentals meet effective AI education — students demonstrated outstanding performance at MathFlow AI, conducted by the Math for AI Club at CSPIT.' },
     { img: '/img/students/student21.jpg', fallback: '/img/photos/2.jpg', badge: 'Top 2%', badgeColor: '#e11d48', name: 'India AI Summit Finalists', course: 'India AI Summit 2026', desc: 'Rising as Top 2% Finalists at India AI Summit 2026, Bharat Mandapam, New Delhi — a remarkable achievement among thousands of participants across the country.' },
     { img: '/img/students/student7.jpg', fallback: '/img/photos/1.jpg', badge: '1st Prize', badgeColor: '#d97706', name: 'Tirth, Manan & Nil', course: 'B.Tech AI-ML, 2024', desc: '1st Prize winners at MathFlow AI — connecting mathematical thinking with AI, coding, and creative problem-solving at CHARUSAT.' },
@@ -31,9 +58,8 @@ const achievements = [
 export default function StudentAchievements() {
     const [selectedAchievement, setSelectedAchievement] = useState<typeof achievements[0] | null>(null);
     const [mounted, setMounted] = useState(false);
-    const [showAll, setShowAll] = useState(false);
 
-    const visibleAchievements = showAll ? achievements : achievements.slice(0, 9);
+    const visibleAchievements = achievements.slice(0, 9);
 
     useEffect(() => {
         setMounted(true);
@@ -142,18 +168,16 @@ export default function StudentAchievements() {
                     ))}
                 </div>
 
-                {/* View More / View Less Button */}
+                {/* View More Button — links to full page */}
                 {achievements.length > 9 && (
                     <div style={{ textAlign: 'center', marginTop: '16px' }}>
-                        <button
-                            type="button"
+                        <a
+                            href="/student-achievements"
                             className="student-toggle-btn"
-                            onClick={() => setShowAll(!showAll)}
-                            aria-expanded={showAll}
                         >
-                            <span>{showAll ? 'View Less' : 'View More'}</span>
-                            <i className={`fa ${showAll ? 'fa-chevron-up' : 'fa-chevron-down'}`} />
-                        </button>
+                            <span>View More</span>
+                            <i className="fa fa-chevron-right" />
+                        </a>
                     </div>
                 )}
             </div>
@@ -175,6 +199,7 @@ export default function StudentAchievements() {
                     box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
                     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
                     outline: none;
+                    text-decoration: none;
                 }
                 .student-toggle-btn:hover {
                     background: #2563eb;
