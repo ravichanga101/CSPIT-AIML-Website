@@ -1,17 +1,16 @@
 "use client";
 
 import { config, links } from '@/lib/config';
-import { useState, useEffect, useCallback } from 'react';
+import { getPhotoMeta, orderHeroSlides } from '@/lib/galleryPhotos';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 
 interface HomeSliderProps {
     images: string[];
 }
 
 export default function HomeSlider({ images }: HomeSliderProps) {
-    // Ensure laboratory photo (2.jpeg) is strictly the initial slide matching user reference
-    const labPhoto = images?.find(img => img.includes('2.jpeg') || img.includes('2.jpg'));
-    const otherPhotos = images?.filter(img => img !== labPhoto) || [];
-    const slideImages = labPhoto ? [labPhoto, ...otherPhotos] : (images || []);
+    // Ensure laboratory photo (2.jpeg) is strictly the initial slide, followed by latest highlights
+    const slideImages = useMemo(() => orderHeroSlides(images || []), [images]);
 
     const [cur, setCur] = useState(0);
     const [isHovered, setIsHovered] = useState(false);
@@ -188,14 +187,62 @@ export default function HomeSlider({ images }: HomeSliderProps) {
                                 onMouseEnter={() => setIsHovered(true)}
                                 onMouseLeave={() => setIsHovered(false)}
                             >
-                                {slideImages && slideImages.map((src, idx) => (
-                                    <img
-                                        key={idx}
-                                        src={src}
-                                        alt={`CSPIT AI&ML Campus Slide ${idx + 1}`}
-                                        className={`hero-photo-slide ${cur === idx ? 'active' : ''}`}
-                                    />
-                                ))}
+                                {slideImages && slideImages.map((src, idx) => {
+                                    const meta = getPhotoMeta(src);
+                                    const isActive = cur === idx;
+                                    return (
+                                        <div
+                                            key={src}
+                                            className={`hero-photo-slide ${isActive ? 'active' : ''}`}
+                                            style={{ pointerEvents: isActive ? 'auto' : 'none' }}
+                                        >
+                                            {meta?.framed ? (
+                                                <>
+                                                    <img
+                                                        src={src}
+                                                        alt=""
+                                                        aria-hidden="true"
+                                                        style={{
+                                                            position: 'absolute',
+                                                            inset: 0,
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'cover',
+                                                            filter: 'blur(22px) brightness(0.42) saturate(1.2)',
+                                                            transform: 'scale(1.15)',
+                                                            pointerEvents: 'none',
+                                                        }}
+                                                    />
+                                                    <img
+                                                        src={src}
+                                                        alt={meta.caption}
+                                                        style={{
+                                                            position: 'relative',
+                                                            zIndex: 1,
+                                                            width: '100%',
+                                                            height: '100%',
+                                                            objectFit: 'contain',
+                                                            padding: '14px 16px 64px',
+                                                            display: 'block',
+                                                            filter: 'drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55))',
+                                                        }}
+                                                    />
+                                                </>
+                                            ) : (
+                                                <img
+                                                    src={src}
+                                                    alt={meta?.caption || `CSPIT AI&ML Campus Slide ${idx + 1}`}
+                                                    style={{
+                                                        width: '100%',
+                                                        height: '100%',
+                                                        objectFit: 'cover',
+                                                        display: 'block',
+                                                    }}
+                                                />
+                                            )}
+                                        </div>
+                                    );
+                                })}
 
                                 {/* Subtle Bottom Vignette for Control Legibility */}
                                 <div className="hero-photo-vignette" />
@@ -218,17 +265,25 @@ export default function HomeSlider({ images }: HomeSliderProps) {
                                     >
                                         <i className="fa fa-chevron-right" />
                                     </button>
-                                    <div className="hero-dots-wrap">
-                                        {slideImages && slideImages.slice(0, 8).map((_, i) => (
-                                            <button
-                                                key={i}
-                                                type="button"
-                                                onClick={() => setCur(i)}
-                                                className={`hero-photo-dot ${cur === i ? 'active' : ''}`}
-                                                aria-label={`Go to slide ${i + 1}`}
-                                            />
-                                        ))}
-                                    </div>
+                                    {slideImages.length > 0 && (
+                                        <span
+                                            style={{
+                                                padding: '5px 12px',
+                                                borderRadius: '9999px',
+                                                background: 'rgba(10, 20, 42, 0.82)',
+                                                backdropFilter: 'blur(12px)',
+                                                WebkitBackdropFilter: 'blur(12px)',
+                                                border: '1px solid rgba(255, 255, 255, 0.25)',
+                                                color: '#e2e8f0',
+                                                fontSize: '12px',
+                                                fontWeight: 700,
+                                                fontFamily: 'var(--font-m)',
+                                                letterSpacing: '0.5px',
+                                            }}
+                                        >
+                                            {String(cur + 1).padStart(2, '0')} / {String(slideImages.length).padStart(2, '0')}
+                                        </span>
+                                    )}
                                 </div>
                             </div>
                         </div>
