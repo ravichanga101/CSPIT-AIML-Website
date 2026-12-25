@@ -12,6 +12,53 @@ export interface FacultyAchievement {
 
 export const facultyAchievements: FacultyAchievement[] = [
     {
+        img: '/img/faculty/10.jpg',
+        imgPos: 'bottom center',
+        highlight: 'Panel Discussion — 17th GUJSTATE CONPHYCS 2026',
+        names: 'Dr. Nirav Bhatt',
+        paper: 'Expert Panelist on "AI in Physiotherapy: Transformation or Just Another Tool?" at CONPHYCS 2026',
+        badge: 'Expert Panelist',
+        badgeColor: '#0284c7',
+        description: [
+            'Heartiest congratulations to Dr. Nirav Bhatt on being invited as an expert panelist for an engaging panel discussion on "AI in Physiotherapy: Transformation or Just Another Tool?" at the 17th GUJSTATE CONPHYCS 2026 State-Level Conference.',
+            'It was an enriching platform to share perspectives, exchange ideas, and explore valuable insights on emerging trends, challenges, and interdisciplinary opportunities in Artificial Intelligence.',
+            'Such forums foster meaningful dialogue, collaborative learning, and knowledge exchange among experts — inspiring students and faculty alike.',
+        ],
+        links: {
+            'Dr. Nirav Bhatt': 'https://www.linkedin.com/in/dr-nirav-bhatt/',
+        },
+    },
+    {
+        img: '/img/faculty/11.jpg',
+        imgPos: 'center',
+        highlight: '1st Rank Best Paper Award — ICEDMAM 2026',
+        names: 'Prof. Maulik Shah',
+        paper: '"Design and Finite-Element Evaluation of a Screw-Actuated Monolithic Flexure XY Positioning Stage" — Track 1, Ganpat University',
+        badge: '1st Rank Best Paper',
+        badgeColor: '#d97706',
+        description: [
+            'Congratulations to Prof. Maulik Shah on securing 1st Rank for the Best Paper Award in Track 1: Advanced Engineering Design & Simulation at the International Conference on Engineering Design, Manufacturing & Advanced Materials (ICEDMAM 2026), held on 18–19 December 2026 at Ganpat University, Gujarat.',
+            'His award-winning paper, "Design and Finite-Element Evaluation of a Screw-Actuated Monolithic Flexure XY Positioning Stage," reflects strong dedication to research and engineering innovation.',
+            'We celebrate this proud milestone and wish him continued success in his future research endeavors.',
+        ],
+        links: {},
+    },
+    {
+        img: '/img/faculty/12.jpg',
+        imgPos: 'center',
+        highlight: 'NPTEL Discipline Star — Mechanical Engineering',
+        names: 'Maulik V. Shah',
+        paper: 'Recognized as an NPTEL Discipline Star for excellence and consistency in continuous learning',
+        badge: 'NPTEL Discipline Star',
+        badgeColor: '#7c3aed',
+        description: [
+            'A proud moment for the department! Congratulations to Maulik V. Shah (Mechanical Engineering) on being recognized as an NPTEL Discipline Star.',
+            'This prestigious recognition reflects his sustained dedication to continuous learning, academic excellence, and commitment to mastering core and emerging engineering domains.',
+            'Wishing him continued success and many more milestones ahead.',
+        ],
+        links: {},
+    },
+    {
         img: '/img/faculty/9.jpg',
         imgPos: 'center',
         highlight: 'NPTEL Elite Topper — Artificial Intelligence and Machine Learning in Materials',
